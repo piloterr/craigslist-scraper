@@ -15,8 +15,8 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Craigslist Ad API](#craigslist-ad-api) | `/v2/craigslist/ad` | 1 | Read one Craigslist ad, including its price, location, posted time, description, and images. |
-| [Craigslist Search API](#craigslist-search-api) | `/v2/craigslist/search` | 1 | List Craigslist ads on a city board. A keyword opens the New York for-sale board. A full Craigslist URL is used as given. |
+| [Craigslist Ad API](#craigslist-ad-api) | `/v2/craigslist/ad` | 100 | Read one Craigslist ad, including its price, location, posted time, description, and images. |
+| [Craigslist Search API](#craigslist-search-api) | `/v2/craigslist/search` | 100 | List Craigslist ads on a city board. A keyword opens the New York for-sale board. A full Craigslist URL is used as given. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one Craigslist ad, including its price, location, posted time, description, and images.
 
-`GET | POST https://api.piloterr.com/v2/craigslist/ad` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/craigslist/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -181,7 +181,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List Craigslist ads on a city board. A keyword opens the New York for-sale board. A full Craigslist URL is used as given.
 
-`GET | POST https://api.piloterr.com/v2/craigslist/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/craigslist/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -343,7 +343,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/craigslist/ad` **1**, `/v2/craigslist/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/craigslist/ad` **100**, `/v2/craigslist/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Craigslist API return?
 
