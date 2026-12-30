@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Craigslist Scraper API by Piloterr – scrape Craigslist data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=craigslist-scraper"><img src="images/banner.png" alt="Craigslist Scraper API by Piloterr – scrape Craigslist data as JSON" width="100%"></a>
 </p>
 
 # Craigslist Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=craigslist-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Craigslist Scraper API** lets you extract public data from Craigslist as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Craigslist Ad API** — Read one Craigslist ad, including its price, location, posted time, description, and images.
-- **Craigslist Search API** — List Craigslist ads on a city board.
+- **Craigslist Ad API** — Get one Craigslist ad from its URL: title, price, neighbourhood, posting date, description, attributes and photos, for tracking listings.
+- **Craigslist Search API** — List the ads of a Craigslist search page from its URL, with title, price and neighbourhood, to monitor a city and category.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Craigslist Ad API](#craigslist-ad-api) | `/v2/craigslist/ad` | 100 | Read one Craigslist ad, including its price, location, posted time, description, and images. |
-| [Craigslist Search API](#craigslist-search-api) | `/v2/craigslist/search` | 100 | List Craigslist ads on a city board. A keyword opens the New York for-sale board. A full Craigslist URL is used as given. |
+| [Craigslist Ad API](#craigslist-ad-api) | `/v2/craigslist/ad` | 100 | Get one Craigslist ad from its URL |
+| [Craigslist Search API](#craigslist-search-api) | `/v2/craigslist/search` | 100 | List the ads of a Craigslist search page from its URL, with title, price and neighbourhood, to monitor a city and category. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=craigslist-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Craigslist Ad API
 
-Read one Craigslist ad, including its price, location, posted time, description, and images.
+Get one Craigslist ad from its URL: title, price, neighbourhood, posting date, description, attributes and photos, for tracking listings.
 
 `GET | POST https://api.piloterr.com/v2/craigslist/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Craigslist ad, including its price, location, posted time, description,
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Craigslist ad URL. |
+| `query` | string | ✅ | Full URL of one ad on craigslist.org, such as a url value returned by Craigslist Search. City subdomain addresses ending in .html are accepted too. At most 500 characters. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/craigslist/ad",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.craigslist.org/view/d/brooklyn-columbia-mens-rapid-rivers/4PqnjGuq6faA85haaiLjDt",
+        "query": "https://www.craigslist.org/view/d/new-york-explore-3-gts-gray-green/mkTuQYezS39yhj7pBAW8KB",
     },
     timeout=120,
 )
@@ -100,7 +100,7 @@ type CraigslistAd = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.craigslist.org/view/d/brooklyn-columbia-mens-rapid-rivers/4PqnjGuq6faA85haaiLjDt",
+  "query": "https://www.craigslist.org/view/d/new-york-explore-3-gts-gray-green/mkTuQYezS39yhj7pBAW8KB",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/craigslist/ad?${params}`, {
@@ -121,7 +121,7 @@ POST https://api.piloterr.com/v2/craigslist/ad
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.craigslist.org/view/d/brooklyn-columbia-mens-rapid-rivers/4PqnjGuq6faA85haaiLjDt"}
+{"query": "https://www.craigslist.org/view/d/new-york-explore-3-gts-gray-green/mkTuQYezS39yhj7pBAW8KB"}
 ```
 </details>
 
@@ -131,30 +131,30 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "8015389656",
-  "url": "https://www.craigslist.org/view/d/brooklyn-columbia-mens-rapid-rivers/4PqnjGuq6faA85haaiLjDt",
-  "name": "Columbia Men's Rapid Rivers™ Pants, 97% Cotton 3% Elastane, Dark Stone",
-  "image": "https://images.craigslist.org/00g0g_e2QWuIRj3Jo_0aX0lI_600x450.jpg",
-  "price": 35,
+  "id": "8019130353",
+  "url": "https://www.craigslist.org/view/d/new-york-explore-3-gts-gray-green/mkTuQYezS39yhj7pBAW8KB",
+  "name": "Explore E+ 3 GTS M Gray/Green",
+  "image": "https://images.craigslist.org/00F0F_eRzRKcrCST9_0CI0pO_600x450.jpg",
+  "price": 1100,
   "images": [
-    "https://images.craigslist.org/00g0g_e2QWuIRj3Jo_0aX0lI_600x450.jpg",
-    "https://images.craigslist.org/00E0E_d0Hf4Kl8Wj6_0aX0kS_600x450.jpg"
+    "https://images.craigslist.org/00F0F_eRzRKcrCST9_0CI0pO_600x450.jpg",
+    "https://images.craigslist.org/00e0e_7fH4MDwwXZ_0CI0pO_600x450.jpg"
   ],
-  "location": "Brooklyn",
-  "condition": "new",
-  "posted_at": "2026-12-13T05:30:16-0500",
+  "location": "East Village",
+  "condition": "excellent",
+  "posted_at": "2026-12-20T15:51:48-0500",
   "attributes": [
     {
-      "name": "condition",
-      "value": "new"
+      "name": "bicycle type",
+      "value": "hybrid/comfort"
     },
     {
-      "name": "make / manufacturer",
-      "value": "Columbia"
+      "name": "frame size",
+      "value": "Medium"
     }
   ],
-  "description": "*** BRAND NEW AUTHENTIC IN ORIGINAL SEALED PACKAGING ***\n------------------\nList Price: $50\n------------------\nColumbia Men's Rapid River…",
-  "price_display": "$35"
+  "description": "Explore E+ 3 GTS 20MPH M Gray/Green\nI used this bicycle casually when I lived in DC for 2 years, since moving to NYC 3 years ago this bik…",
+  "price_display": "$1,100"
 }
 ```
 
@@ -162,24 +162,24 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `images` | string[] |  |
-| `location` | string |  |
-| `condition` | string |  |
-| `posted_at` | string |  |
-| `attributes[]` | object[] |  |
+| `id` | string | Posting number printed on the ad. |
+| `url` | string | Canonical URL of the ad. |
+| `name` | string | Title of the ad. |
+| `image` | string | URL of the first photo. |
+| `price` | integer | Asking price as a number, 0 for a free item, null when the ad shows none. |
+| `images` | string[] | URLs of the photos of the ad. |
+| `location` | string | Neighbourhood or area shown next to the title. |
+| `condition` | string | Declared condition of the item, such as new or excellent, null when not stated. |
+| `posted_at` | string | Posting date and time, ISO 8601 with time zone offset. |
+| `attributes[]` | object[] | Details listed on the ad, each with a name and a value. |
 | `attributes[].name` | string |  |
 | `attributes[].value` | string |  |
-| `description` | string |  |
-| `price_display` | string |  |
+| `description` | string | Text written by the seller, with line breaks. |
+| `price_display` | string | Price as written on the page, such as $35. |
 
 ## Craigslist Search API
 
-List Craigslist ads on a city board. A keyword opens the New York for-sale board. A full Craigslist URL is used as given.
+List the ads of a Craigslist search page from its URL, with title, price and neighbourhood, to monitor a city and category.
 
 `GET | POST https://api.piloterr.com/v2/craigslist/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -187,7 +187,7 @@ List Craigslist ads on a city board. A keyword opens the New York for-sale board
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a Craigslist search URL. |
+| `query` | string | ✅ | URL of a Craigslist search page, which selects the city and category. Any text that is not a URL opens the New York for-sale board without filtering on that word. At most 500 characters. |
 
 ### Python example
 
@@ -200,7 +200,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/craigslist/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "bicycle",
+        "query": "https://www.craigslist.org/search/area/newyork?cat=bia",
     },
     timeout=120,
 )
@@ -232,7 +232,7 @@ type CraigslistSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "bicycle",
+  "query": "https://www.craigslist.org/search/area/newyork?cat=bia",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/craigslist/search?${params}`, {
@@ -253,7 +253,7 @@ POST https://api.piloterr.com/v2/craigslist/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "bicycle"}
+{"query": "https://www.craigslist.org/search/area/newyork?cat=bia"}
 ```
 </details>
 
@@ -265,18 +265,26 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "4PqnjGuq6faA85haaiLjDt",
-      "url": "https://www.craigslist.org/view/d/brooklyn-columbia-mens-rapid-rivers/4PqnjGuq6faA85haaiLjDt",
-      "name": "Columbia Men's Rapid Rivers™ Pants, 97% Cotton 3% Elastane, Dark Stone",
-      "price": 35,
-      "location": "Brooklyn",
-      "price_display": "$35"
+      "id": "iJKHmyunK4HKtEphGCk9vA",
+      "url": "https://www.craigslist.org/view/d/glen-cove-gt-outpost-13-xs-mountain-bike/iJKHmyunK4HKtEphGCk9vA",
+      "name": "GT Outpost 13\" XS Mountain Bike",
+      "price": 195,
+      "location": "Glen Cove",
+      "price_display": "$195"
+    },
+    {
+      "id": "sZhZ8hpxfw4XJoaxPUxAKb",
+      "url": "https://www.craigslist.org/view/d/lindenhurst-bicycles-scooters/sZhZ8hpxfw4XJoaxPUxAKb",
+      "name": "Bicycles & Scooters",
+      "price": 1,
+      "location": "long island",
+      "price_display": "$1"
     }
   ],
   "pagination": {
     "next": null,
     "page": 1,
-    "per_page": 244,
+    "per_page": 334,
     "total_pages": null,
     "total_results": null
   }
@@ -287,14 +295,14 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Ads of the page: id, name, url, price, price_display and location. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
 | `results[].price` | integer |  |
 | `results[].location` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page (always 1), per_page (number of ads returned), total_results, total_pages and next (null). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -328,7 +336,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Craigslist plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Craigslist plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=craigslist-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -344,7 +352,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/craigslist/ad` **100**, `/v2/craigslist/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/craigslist/ad` **100**, `/v2/craigslist/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=craigslist-scraper) for plans.
 
 ### What data does the Craigslist API return?
 
@@ -372,31 +380,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=craigslist-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=craigslist-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=craigslist-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=craigslist-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Craigslist is a trademark of its respective owner. This repository is not affiliated with or endorsed by Craigslist. Examples are released under the MIT license.</sub>

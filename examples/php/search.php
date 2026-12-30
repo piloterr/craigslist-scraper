@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php search.php
 
 $params = http_build_query([
-    'query' => 'bicycle',
+    'query' => 'https://www.craigslist.org/search/area/newyork?cat=bia',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/craigslist/search?' . $params);

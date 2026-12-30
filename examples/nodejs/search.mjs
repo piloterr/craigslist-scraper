@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node search.mjs
 
 const params = new URLSearchParams({
-  "query": "bicycle",
+  "query": "https://www.craigslist.org/search/area/newyork?cat=bia",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/craigslist/search?${params}`, {

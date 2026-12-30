@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node ad.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.craigslist.org/view/d/brooklyn-columbia-mens-rapid-rivers/4PqnjGuq6faA85haaiLjDt",
+  "query": "https://www.craigslist.org/view/d/new-york-explore-3-gts-gray-green/mkTuQYezS39yhj7pBAW8KB",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/craigslist/ad?${params}`, {

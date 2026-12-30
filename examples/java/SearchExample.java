@@ -14,7 +14,7 @@ public class SearchExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("bicycle");
+        String query = "query=" + enc("https://www.craigslist.org/search/area/newyork?cat=bia");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/craigslist/search?" + query))
